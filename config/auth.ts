@@ -1,6 +1,19 @@
 
+import { cert } from "firebase-admin/app";
 import { betterAuth } from "better-auth";
 import { firestoreAdapter } from "better-auth-firestore";
+
+const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
+const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+
+const firestoreConfig =
+  projectId && clientEmail && privateKey
+    ? {
+        projectId,
+        credential: cert({ projectId, clientEmail, privateKey }),
+      }
+    : { projectId };
 
 const trustedOrigins = Array.from(
   new Set(
@@ -13,9 +26,7 @@ const trustedOrigins = Array.from(
 );
 
 export const auth = betterAuth({
-  database: firestoreAdapter({
-    projectId : process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
-  }),
+  database: firestoreAdapter(firestoreConfig),
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
