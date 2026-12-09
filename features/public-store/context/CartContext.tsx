@@ -42,16 +42,27 @@ export function CartProvider({
   const { isOpen: isCartOpen, open: openCart, close: closeCart } = useOpen(false);
 
   useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem(storageKey);
-      if (saved) {
-        setItems(JSON.parse(saved) as CartItem[]);
+    let active = true;
+
+    Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const saved = sessionStorage.getItem(storageKey);
+        if (saved) {
+          setItems(JSON.parse(saved) as CartItem[]);
+        }
+      } catch {
+        // Ignorar si sessionStorage no está disponible
+      } finally {
+        if (active) {
+          setIsLoaded(true);
+        }
       }
-    } catch {
-      // Ignorar si sessionStorage no está disponible
-    } finally {
-      setIsLoaded(true);
-    }
+    });
+
+    return () => {
+      active = false;
+    };
   }, [storageKey]);
 
   useEffect(() => {

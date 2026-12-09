@@ -1,11 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/forms/Button";
-import type {
-  StoredAdditionalFieldValues,
-  StoredProductValues,
-} from "@/schemas";
+import type { StoredProductValues } from "@/schemas";
 import useProductDetail from "../hooks/useProductDetail";
 
 export interface SelectedExtra {

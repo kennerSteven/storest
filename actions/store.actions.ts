@@ -3,12 +3,7 @@
 import { withValidation } from "@/lib/action-middleware";
 import { db } from "@/lib/firebase";
 import { createSlug } from "@/lib/utils";
-import {
-  initialDataStoreSchema,
-  type DayScheduleValues,
-  type SocialLinkValues,
-  type StoredProductValues,
-} from "@/schemas";
+import { initialDataStoreSchema } from "@/schemas";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 
 export const createNewStore = withValidation(
