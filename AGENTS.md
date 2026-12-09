@@ -1,3 +1,99 @@
+# Reglas permanentes de diseño e implementación UI/UX
+
+## 1. Uso obligatorio de UI UX Pro Max
+
+Siempre que una tarea implique diseñar, crear, modificar, mejorar o revisar elementos visuales, debes utilizar la skill UI UX Pro Max.
+
+Esto incluye:
+- Páginas completas.
+- Componentes individuales.
+- Formularios.
+- Modales y diálogos.
+- Dashboards.
+- Tablas y listados.
+- Tarjetas.
+- Navegación y menús.
+- Interfaces responsive.
+- Sistemas de diseño.
+
+Consulta la skill antes de comenzar la implementación y aplica sus recomendaciones.
+
+## 2. Tecnologías
+
+El proyecto utiliza:
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS v4.
+- Lucide React para iconografía.
+
+## 3. Filosofía de construcción de componentes
+
+Quiero desarrollar un sistema de componentes propio, tomando como referencia los patrones visuales y la experiencia de usuario de shadcn/ui.
+
+IMPORTANTE: NO utilizar shadcn/ui.
+
+Esto significa:
+
+- No instalar shadcn/ui.
+- No ejecutar comandos de su CLI.
+- No importar componentes de shadcn.
+- No depender de sus paquetes o implementaciones.
+- No copiar componentes completos de shadcn.
+
+En su lugar:
+
+- Construir componentes propios con React, TypeScript y Tailwind CSS.
+- Utilizar diseños similares a shadcn en cuanto a limpieza, consistencia, minimalismo y experiencia de usuario.
+- Implementar componentes reutilizables.
+- Separar la lógica del comportamiento y los estilos cuando sea conveniente.
+- Utilizar primitivas nativas del navegador o implementar comportamientos accesibles según las necesidades del componente.
+
+## 4. Sistema visual
+
+Mantener una identidad visual coherente en toda la aplicación.
+
+Priorizar:
+- Diseño limpio y profesional.
+- Jerarquía visual clara.
+- Espaciados consistentes.
+- Bordes sutiles.
+- Tipografía legible.
+- Estados hover, focus, active y disabled.
+- Transiciones discretas.
+- Diseño responsive.
+- Accesibilidad.
+
+Evitar:
+- Diseños genéricos.
+- Sombras excesivas.
+- Gradientes innecesarios.
+- Decoraciones sin propósito.
+- Componentes visualmente inconsistentes.
+
+## 5. Arquitectura
+
+- Respetar la estructura de carpetas existente.
+- Reutilizar componentes cuando sea posible.
+- Evitar duplicar código.
+- Mantener tipado estricto con TypeScript.
+- No modificar lógica de negocio cuando la tarea sea exclusivamente visual.
+- No crear abstracciones innecesarias.
+
+## 6. Flujo de trabajo
+
+Antes de implementar:
+
+1. Analizar la estructura y los componentes existentes.
+2. Consultar UI UX Pro Max.
+3. Definir los criterios visuales.
+4. Presentar un plan de implementación.
+5. Esperar aprobación cuando se solicite revisión previa.
+6. Implementar los componentes.
+7. Verificar responsive design, accesibilidad y consistencia visual.
+
+Estas reglas son obligatorias para todas las tareas relacionadas con diseño e implementación de interfaces.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

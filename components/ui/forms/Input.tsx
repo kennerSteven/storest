@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type HTMLInputTypeAttribute } from "react";
+import { useId, type ChangeEvent, type HTMLInputTypeAttribute } from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
 
 export interface InputProps {
@@ -8,6 +8,8 @@ export interface InputProps {
   placeholder?: string;
   type?: HTMLInputTypeAttribute;
   register?: UseFormRegisterReturn;
+  value?: string;
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
   error?: string;
   disabled?: boolean;
   id?: string;
@@ -21,6 +23,8 @@ export function Input({
   placeholder,
   type = "text",
   register,
+  value,
+  onChange,
   error,
   disabled = false,
   id,
@@ -49,6 +53,8 @@ export function Input({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         className={`${BASE_INPUT_STYLES} ${stateStyles}`}
+        value={value}
+        onChange={onChange}
         {...register}
       />
 

@@ -1,25 +1,35 @@
-export default async function PersonalizeStorePage({
+import { getStoreBySlug } from "@/lib/queries/store.queries";
+import { AddProductSection } from "@/features/personalize-store/components/AddProductSection";
+
+export default async function PersonalizeStoreProductsPage({
   params,
 }: {
   params: Promise<{ storeName: string }>;
 }) {
   const { storeName } = await params;
-  const decodedStoreName = decodeURIComponent(storeName);
+  const slug = decodeURIComponent(storeName);
+  const store = await getStoreBySlug(slug);
+
+
+
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 py-12">
-      <div className="rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm">
-        <p className="text-xs font-medium uppercase tracking-wider text-neutral-500">
-          Panel administrativo
-        </p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-black">
-          {decodedStoreName}
-        </h1>
-        <p className="mt-2 text-sm text-neutral-600">
-          Aquí configurarás los productos, imágenes, horarios y métodos de pago
-          de tu comercio.
-        </p>
-      </div>
-    </main>
+    <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
+      <p className="text-xs font-medium uppercase tracking-wider text-neutral-500">
+        Productos
+      </p>
+      <h1 className="mt-1 text-xl font-semibold tracking-tight text-black">
+        Catálogo de {store?.nameStore ?? slug}
+      </h1>
+      <p className="mt-2 text-sm text-neutral-600">
+        Aquí podrás agregar y administrar los productos, precios e imágenes de
+        tu comercio.
+      </p>
+
+      <AddProductSection
+        slug={slug}
+        initialProducts={store?.products ?? []}
+      />
+    </section>
   );
 }

@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Colección de tiendas y su catálogo
+    match /stores/{storeId} {
+      allow read, write: if true;
+    }
+
+    // Bloquear acceso cliente a colecciones de Better Auth (users, sessions, accounts, etc.)
+    // El servidor usa firebase-admin y no depende de estas reglas.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

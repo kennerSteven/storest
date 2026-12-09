@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createNewStore } from "@/actions/store.actions";
 import { useFormSchema } from "@/components/hooks/useFormSchema";
+import { uploadImg } from "@/lib/storage";
+import { createSlug } from "@/lib/utils";
 import {
   initialDataStoreSchema,
   type InitialDataStoreFormValues,
@@ -25,26 +27,44 @@ export function useInitialDataStoreForm() {
     setCreatingStoreName(data.nameStore);
     setIsCreating(true);
 
-    const minDelay = new Promise((resolve) =>
-      setTimeout(resolve, MIN_LOADING_MS)
-    );
+    try {
+      const minDelay = new Promise((resolve) =>
+        setTimeout(resolve, MIN_LOADING_MS)
+      );
 
-    const [result] = await Promise.all([
-      createNewStore({
-        nameStore: data.nameStore,
-        address: data.address,
-        indications: data.indications,
-      }),
-      minDelay,
-    ]);
+      const createTask = async () => {
+        let logoUrl = "";
 
-    if (!result.ok) {
+        if (data.logo) {
+          const tempSlug = createSlug(data.nameStore);
+          logoUrl = await uploadImg(data.logo, `stores/${tempSlug}/logo`, 400);
+        }
+
+        return createNewStore({
+          nameStore: data.nameStore,
+          address: data.address,
+          indications: data.indications,
+          logoUrl,
+        });
+      };
+
+      const [result] = await Promise.all([createTask(), minDelay]);
+
+      if (!result.ok) {
+        setIsCreating(false);
+        setServerError(result.error);
+        return;
+      }
+
+      router.push(`/stores/personalize/${result.data.slug}`);
+    } catch (error) {
       setIsCreating(false);
-      setServerError(result.error);
-      return;
+      setServerError(
+        error instanceof Error
+          ? error.message
+          : "No se pudo subir el logo o crear el comercio"
+      );
     }
-
-    router.push(`/stores/personalize/${result.data.slug}`);
   }
 
   return {

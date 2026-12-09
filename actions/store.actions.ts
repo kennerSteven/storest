@@ -3,7 +3,12 @@
 import { withValidation } from "@/lib/action-middleware";
 import { db } from "@/lib/firebase";
 import { createSlug } from "@/lib/utils";
-import { initialDataStoreSchema } from "@/schemas";
+import {
+  initialDataStoreSchema,
+  type DayScheduleValues,
+  type SocialLinkValues,
+  type StoredProductValues,
+} from "@/schemas";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 
 export const createNewStore = withValidation(
@@ -30,12 +35,16 @@ export const createNewStore = withValidation(
 
     await setDoc(ref, {
       slug,
+      logoUrl: data.logoUrl ?? "",
       nameStore: data.nameStore,
       address: data.address ?? "",
       indications: data.indications ?? "",
+      products: [],
       createdAt: new Date().toISOString(),
     });
 
     return { ok: true, data: { slug } };
   }
 );
+
+
