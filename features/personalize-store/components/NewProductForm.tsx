@@ -237,13 +237,14 @@ export function NewProductForm({
         )}
       </div>
 
-      <div className="flex items-center justify-end gap-3 pt-2">
+      <div className="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
         {onCancel && (
           <Button
             type="button"
             variant="outline"
             label="Cancelar"
             onClick={onCancel}
+            className="w-full sm:w-auto"
           />
         )}
         <Button
@@ -260,6 +261,7 @@ export function NewProductForm({
           }
           icon={<PlusIcon />}
           disabled={isSubmitting}
+          className="w-full sm:w-auto"
         />
       </div>
     </form>

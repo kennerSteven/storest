@@ -18,6 +18,7 @@ export const socialLinkSchema = z.object({
 
 // Schema maestro único del documento `stores/{slug}` en Firestore
 export const storeSchema = z.object({
+  ownerId: z.string().optional(),
   nameStore: z
     .string()
     .trim()

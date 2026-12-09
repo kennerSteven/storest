@@ -2,9 +2,9 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { withValidation } from "@/lib/action-middleware";
-import { db } from "@/lib/firebase";
+import { requireStoreOwner } from "@/lib/auth-session";
 import { storedProductSchema, type StoredProductValues } from "@/schemas";
-import { arrayUnion, doc, getDoc, updateDoc } from "firebase/firestore";
+import { arrayUnion, updateDoc } from "firebase/firestore";
 import { z } from "zod";
 
 const addProductInputSchema = z.object({
@@ -20,14 +20,12 @@ const deleteProductInputSchema = z.object({
 export const addProductToStore = withValidation(
   addProductInputSchema,
   async ({ slug, product }) => {
-    const ref = doc(db, "stores", slug);
-    const snap = await getDoc(ref);
-
-    if (!snap.exists()) {
-      return { ok: false, error: "El comercio no existe" };
+    const authCheck = await requireStoreOwner(slug);
+    if (!authCheck.ok) {
+      return { ok: false, error: authCheck.error };
     }
 
-    await updateDoc(ref, {
+    await updateDoc(authCheck.ref, {
       products: arrayUnion(product),
       updatedAt: new Date().toISOString(),
     });
@@ -42,20 +40,18 @@ export const addProductToStore = withValidation(
 export const deleteProductFromStore = withValidation(
   deleteProductInputSchema,
   async ({ slug, productId }) => {
-    const ref = doc(db, "stores", slug);
-    const snap = await getDoc(ref);
-
-    if (!snap.exists()) {
-      return { ok: false, error: "El comercio no existe" };
+    const authCheck = await requireStoreOwner(slug);
+    if (!authCheck.ok) {
+      return { ok: false, error: authCheck.error };
     }
 
-    const currentProducts = (snap.data().products ??
+    const currentProducts = (authCheck.data.products ??
       []) as StoredProductValues[];
     const filteredProducts = currentProducts.filter(
       (item) => item.id !== productId
     );
 
-    await updateDoc(ref, {
+    await updateDoc(authCheck.ref, {
       products: filteredProducts,
       updatedAt: new Date().toISOString(),
     });
@@ -70,20 +66,18 @@ export const deleteProductFromStore = withValidation(
 export const updateProductInStore = withValidation(
   addProductInputSchema,
   async ({ slug, product }) => {
-    const ref = doc(db, "stores", slug);
-    const snap = await getDoc(ref);
-
-    if (!snap.exists()) {
-      return { ok: false, error: "El comercio no existe" };
+    const authCheck = await requireStoreOwner(slug);
+    if (!authCheck.ok) {
+      return { ok: false, error: authCheck.error };
     }
 
-    const currentProducts = (snap.data().products ??
+    const currentProducts = (authCheck.data.products ??
       []) as StoredProductValues[];
     const updatedProducts = currentProducts.map((item) =>
       item.id === product.id ? product : item
     );
 
-    await updateDoc(ref, {
+    await updateDoc(authCheck.ref, {
       products: updatedProducts,
       updatedAt: new Date().toISOString(),
     });

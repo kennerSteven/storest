@@ -1,7 +1,9 @@
 "use server";
 
 import { withValidation } from "@/lib/action-middleware";
+import { getServerSession } from "@/lib/auth-session";
 import { db } from "@/lib/firebase";
+import { getStoreSlugByOwnerId } from "@/lib/queries/store.queries";
 import { createSlug } from "@/lib/utils";
 import { initialDataStoreSchema } from "@/schemas";
 import { doc, getDoc, setDoc } from "firebase/firestore";
@@ -9,6 +11,22 @@ import { doc, getDoc, setDoc } from "firebase/firestore";
 export const createNewStore = withValidation(
   initialDataStoreSchema.omit({ logo: true }),
   async (data) => {
+    const session = await getServerSession();
+    if (!session) {
+      return {
+        ok: false,
+        error: "Debes iniciar sesión para crear un comercio",
+      };
+    }
+
+    const existingSlug = await getStoreSlugByOwnerId(session.user.id);
+    if (existingSlug) {
+      return {
+        ok: false,
+        error: "Ya tienes un comercio creado con esta cuenta",
+      };
+    }
+
     const slug = createSlug(data.nameStore);
 
     if (!slug) {
@@ -30,6 +48,7 @@ export const createNewStore = withValidation(
 
     await setDoc(ref, {
       slug,
+      ownerId: session.user.id,
       logoUrl: data.logoUrl ?? "",
       nameStore: data.nameStore,
       address: data.address ?? "",

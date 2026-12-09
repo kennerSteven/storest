@@ -14,7 +14,7 @@ export interface TextareaProps {
 }
 
 const BASE_TEXTAREA_STYLES =
-  "w-full resize-y rounded-lg border bg-white px-3 py-2 text-sm text-black placeholder:text-neutral-400 transition-colors duration-150 motion-reduce:transition-none focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:opacity-50";
+  "w-full resize-y rounded-lg border bg-white px-3 py-2 text-base sm:text-sm text-black placeholder:text-neutral-400 transition-colors duration-150 motion-reduce:transition-none focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:opacity-50";
 
 export function Textarea({
   label,

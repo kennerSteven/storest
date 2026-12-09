@@ -16,7 +16,7 @@ export interface InputProps {
 }
 
 const BASE_INPUT_STYLES =
-  "min-h-10 w-full rounded-lg border bg-white px-3 py-2 text-sm text-black placeholder:text-neutral-400 transition-colors duration-150 motion-reduce:transition-none focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:opacity-50";
+  "min-h-10 w-full rounded-lg border bg-white px-3 py-2 text-base sm:text-sm text-black placeholder:text-neutral-400 transition-colors duration-150 motion-reduce:transition-none focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:opacity-50";
 
 export function Input({
   label,

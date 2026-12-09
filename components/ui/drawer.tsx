@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, type ReactNode } from "react";
 
 export interface DrawerProps {
   isOpen: boolean;
@@ -43,10 +43,19 @@ export function Drawer({
   const titleId = useId();
   const descriptionId = useId();
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
   return (
     <div
       aria-hidden={!isOpen}
-      className={`fixed inset-0 z-50 flex justify-end transition-opacity duration-200 motion-reduce:transition-none ${
+      className={`fixed inset-0 z-50 flex justify-end overflow-hidden transition-opacity duration-200 motion-reduce:transition-none ${
         isOpen
           ? "pointer-events-auto opacity-100"
           : "pointer-events-none opacity-0"
@@ -64,13 +73,13 @@ export function Drawer({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className={`relative z-10 flex h-full w-full max-w-lg flex-col border-l border-neutral-200 bg-white text-black shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        className={`relative z-10 flex h-dvh w-full max-w-full flex-col bg-white text-black shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none sm:max-w-lg sm:border-l sm:border-neutral-200 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* Cabecera fija */}
-        <div className="flex items-start justify-between gap-4 border-b border-neutral-200 px-6 py-5">
-          <div>
+        <div className="flex items-start justify-between gap-3 border-b border-neutral-200 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
+          <div className="min-w-0">
             <h2 id={titleId} className="text-lg font-semibold tracking-tight">
               {title}
             </h2>
@@ -97,7 +106,9 @@ export function Drawer({
         </div>
 
         {/* Contenido dinámico con scroll interno */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 py-4 pb-8 sm:px-6 sm:py-5">
+          {children}
+        </div>
       </aside>
     </div>
   );

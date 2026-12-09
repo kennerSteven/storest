@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getServerSession } from "@/lib/auth-session";
 import { getStoreBySlug } from "@/lib/queries/store.queries";
 import { StoreSidebar } from "@/features/personalize-store/components/StoreSidebar";
@@ -19,6 +19,10 @@ async function PersonalizeLayoutContent({
   const { storeName } = await params;
   const slug = decodeURIComponent(storeName);
   const store = await getStoreBySlug(slug);
+
+  if (!store || !store.ownerId || store.ownerId !== session.user.id) {
+    notFound();
+  }
 
   return (
     <div className="min-h-screen bg-white p-4 text-black sm:p-6">
